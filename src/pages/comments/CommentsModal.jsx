@@ -1,5 +1,5 @@
-import useComments from "../../hooks/useComments";
-import CommentItem from "../../components/CommentItem";
+import useComments from "@hooks/useComments";
+import CommentItem from "@components/CommentItem";
 
 export default function CommentsModal({ postId, onClose }) {
   const {

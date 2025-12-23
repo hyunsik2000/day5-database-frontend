@@ -14,4 +14,14 @@ export default defineConfig({
       },
     },
   },
+  resolve: {
+    alias: {
+      "@": "/src",
+      "@api": "/src/api",
+      "@components": "/src/components",
+      "@hooks": "/src/hooks",
+      "@pages": "/src/pages",
+      "@layouts": "/src/layouts",
+    },
+  },
 });

@@ -1,4 +1,4 @@
-import CommentsModal from "../comments/CommentsModal";
+import CommentsModal from "@pages/comments/CommentsModal";
 import { FilmCard } from "./FilmCard";
 
 export default function FilmsPageView({

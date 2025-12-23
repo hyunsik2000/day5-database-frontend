@@ -1,4 +1,4 @@
-import useFilmsPage from "../../hooks/useFilmsPage";
+import useFilmsPage from "@hooks/useFilmsPage";
 import FilmsPageView from "./FilmsPageView";
 
 export default function FilmsPage() {
