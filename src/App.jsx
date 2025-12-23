@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import AppLayout from "./layouts/AppLayout";
+import Layout from "./layouts/Layout";
 import FilmsPage from "./pages/FilmsPage";
 
 export default function App() {
   return (
     <Routes>
-      <Route element={<AppLayout />}>
+      <Route element={<Layout />}>
         <Route path="/" element={<FilmsPage />} />
       </Route>
     </Routes>
