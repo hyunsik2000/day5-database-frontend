@@ -1,6 +1,6 @@
 const BASE = "/api";
 
-export async function apiFetch(path, options = {}) {
+export async function fetchApi(path, options = {}) {
   const res = await fetch(`${BASE}${path}`, {
     headers: {
       "Content-Type": "application/json",
