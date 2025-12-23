@@ -7,9 +7,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
-      "": {
+      "/api": {
         target: "http://localhost:8090",
         changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ""), // /api 로 base를 둬서 호출하기 위해
       },
     },
   },
