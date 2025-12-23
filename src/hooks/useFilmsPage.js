@@ -1,18 +1,23 @@
-import { useEffect, useState } from "react";
-import { getFilms } from "../api/endpoints";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getFilms } from "@api/endpoints";
 
 export default function useFilmsPage() {
-  const [films, setFilms] = useState([]);
-  const [error, setError] = useState("");
-
   const [open, setOpen] = useState(false);
   const [selectedFilmId, setSelectedFilmId] = useState(null);
 
-  useEffect(() => {
-    getFilms()
-      .then((res) => setFilms(res.data ?? res))
-      .catch((e) => setError(e.message));
-  }, []);
+  const {
+    // data, error, isLoading 받아오기
+    data: films = [],
+    error,
+    isLoading,
+  } = useQuery({
+    queryKey: ["films"],
+    queryFn: async () => {
+      const res = await getFilms();
+      return res.data ?? res;
+    },
+  });
 
   const openComments = (filmId) => {
     setSelectedFilmId(filmId);
@@ -27,6 +32,7 @@ export default function useFilmsPage() {
   return {
     films,
     error,
+    isLoading,
     open,
     selectedFilmId,
     openComments,
